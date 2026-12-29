@@ -1,0 +1,47 @@
+{#- JSON-LD. Two objects: the software itself, and the site, so a search engine
+    can tell "a Rust crate" from "a page about one". -#}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "{{ config.base_url | safe }}/#software",
+      "name": "siri-transit",
+      "description": {{ config.description | json_encode | safe }},
+      "url": "{{ config.base_url | safe }}/",
+      "codeRepository": "{{ config.extra.repo }}",
+      "programmingLanguage": ["Rust", "Python"],
+      "image": "{{ get_url(path='og.png') | safe }}",
+      "sameAs": ["{{ config.extra.crate }}", "{{ config.extra.pypi }}"],
+      "license": ["https://spdx.org/licenses/MIT.html", "https://spdx.org/licenses/Apache-2.0.html"],
+      "keywords": {{ config.extra.keywords | json_encode | safe }},
+      "author": { "@type": "Person", "name": "{{ config.author }}", "url": "https://github.com/hupe1980" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ config.base_url | safe }}/#website",
+      "url": "{{ config.base_url | safe }}/",
+      "name": "{{ config.title }}",
+      "description": {{ config.description | json_encode | safe }},
+      "inLanguage": "en",
+      "about": { "@id": "{{ config.base_url | safe }}/#software" }
+    }
+    {%- if section is defined and section.extra.faq %},
+    {
+      "@type": "FAQPage",
+      "@id": "{{ config.base_url | safe }}/#faq",
+      "mainEntity": [
+        {%- for item in section.extra.faq %}
+        {
+          "@type": "Question",
+          "name": {{ item.q | json_encode | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | markdown | striptags | trim | json_encode | safe }} }
+        }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    }
+    {%- endif %}
+  ]
+}
+</script>

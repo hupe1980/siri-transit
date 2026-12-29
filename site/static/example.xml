@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- An invented SIRI ET delivery to try siri-transit with. -->
+<Siri xmlns="http://www.siri.org.uk/siri" version="2.1">
+  <ServiceDelivery>
+    <ResponseTimestamp>2026-12-29T08:03:00+01:00</ResponseTimestamp>
+    <ProducerRef>EXAMPLE</ProducerRef>
+    <EstimatedTimetableDelivery version="2.1">
+      <ResponseTimestamp>2026-12-29T08:03:00+01:00</ResponseTimestamp>
+      <EstimatedJourneyVersionFrame>
+        <RecordedAtTime>2026-12-29T08:03:00+01:00</RecordedAtTime>
+        <EstimatedVehicleJourney>
+          <LineRef>5</LineRef>
+          <DirectionRef>out</DirectionRef>
+          <FramedVehicleJourneyRef>
+            <DataFrameRef>2026-12-29</DataFrameRef>
+            <DatedVehicleJourneyRef>trip-501</DatedVehicleJourneyRef>
+          </FramedVehicleJourneyRef>
+          <PublishedLineName>5</PublishedLineName>
+          <DestinationName>University</DestinationName>
+          <RecordedCalls>
+            <RecordedCall>
+              <StopPointRef>central</StopPointRef>
+              <Order>3</Order>
+              <StopPointName>Central Station</StopPointName>
+              <AimedDepartureTime>2026-12-29T08:00:00+01:00</AimedDepartureTime>
+              <ActualDepartureTime>2026-12-29T08:01:00+01:00</ActualDepartureTime>
+            </RecordedCall>
+          </RecordedCalls>
+        </EstimatedVehicleJourney>
+        <EstimatedVehicleJourney>
+          <LineRef>18</LineRef>
+          <DirectionRef>out</DirectionRef>
+          <FramedVehicleJourneyRef>
+            <DataFrameRef>2026-12-29</DataFrameRef>
+            <DatedVehicleJourneyRef>trip-1802</DatedVehicleJourneyRef>
+          </FramedVehicleJourneyRef>
+          <PublishedLineName>18</PublishedLineName>
+          <DestinationName>Harbour</DestinationName>
+          <EstimatedCalls>
+            <EstimatedCall>
+              <StopPointRef>central</StopPointRef>
+              <Order>7</Order>
+              <StopPointName>Central Station</StopPointName>
+              <AimedDepartureTime>2026-12-29T08:02:00+01:00</AimedDepartureTime>
+              <ExpectedDepartureTime>2026-12-29T08:07:00+01:00</ExpectedDepartureTime>
+            </EstimatedCall>
+          </EstimatedCalls>
+        </EstimatedVehicleJourney>
+        <EstimatedVehicleJourney>
+          <LineRef>12</LineRef>
+          <DirectionRef>out</DirectionRef>
+          <FramedVehicleJourneyRef>
+            <DataFrameRef>2026-12-29</DataFrameRef>
+            <DatedVehicleJourneyRef>trip-1240</DatedVehicleJourneyRef>
+          </FramedVehicleJourneyRef>
+          <Cancellation>true</Cancellation>
+          <PublishedLineName>12</PublishedLineName>
+          <DestinationName>Airport</DestinationName>
+          <EstimatedCalls>
+            <EstimatedCall>
+              <StopPointRef>central</StopPointRef>
+              <Order>1</Order>
+              <StopPointName>Central Station</StopPointName>
+              <AimedDepartureTime>2026-12-29T08:05:00+01:00</AimedDepartureTime>
+            </EstimatedCall>
+          </EstimatedCalls>
+        </EstimatedVehicleJourney>
+        <EstimatedVehicleJourney>
+          <LineRef>RE1</LineRef>
+          <DirectionRef>out</DirectionRef>
+          <FramedVehicleJourneyRef>
+            <DataFrameRef>2026-12-29</DataFrameRef>
+            <DatedVehicleJourneyRef>trip-9001</DatedVehicleJourneyRef>
+          </FramedVehicleJourneyRef>
+          <PublishedLineName>RE1</PublishedLineName>
+          <DestinationName>Lakeside</DestinationName>
+          <EstimatedCalls>
+            <EstimatedCall>
+              <StopPointRef>central</StopPointRef>
+              <Order>4</Order>
+              <StopPointName>Central Station</StopPointName>
+              <AimedDepartureTime>2026-12-29T08:10:00+01:00</AimedDepartureTime>
+            </EstimatedCall>
+          </EstimatedCalls>
+        </EstimatedVehicleJourney>
+      </EstimatedJourneyVersionFrame>
+    </EstimatedTimetableDelivery>
+  </ServiceDelivery>
+</Siri>

@@ -1,0 +1,35 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      {%- for group in config.extra.nav %}
+      <div>
+        <p class="footer-group" id="footer-{{ loop.index }}">{{ group.title }}</p>
+        <ul aria-labelledby="footer-{{ loop.index }}">
+          {%- for item in group.items %}
+          {%- set p = get_page(path=item) %}
+          <li><a href="{{ p.permalink | safe }}">{{ p.extra.nav_title | default(value=p.title) }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+      <div>
+        <p class="footer-group" id="footer-project">Project</p>
+        <ul aria-labelledby="footer-project">
+          <li><a href="{{ config.extra.repo }}">Source on GitHub</a></li>
+          <li><a href="{{ config.extra.docsrs }}">Rust API</a></li>
+          <li><a href="{{ config.extra.crate }}">crates.io</a></li>
+          <li><a href="{{ config.extra.pypi }}">PyPI</a></li>
+          <li><a href="{{ config.extra.repo }}/blob/main/CHANGELOG.md">Changelog</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <p>Dual-licensed under
+        <a href="{{ config.extra.repo }}/blob/main/LICENSE-MIT">MIT</a> or
+        <a href="{{ config.extra.repo }}/blob/main/LICENSE-APACHE">Apache-2.0</a>.</p>
+      <p>SIRI is the European standard EN 15531. This is an independent project, not affiliated with
+         CEN, the VDV or the SIRI maintainers. The official schemas are not redistributed here.</p>
+    </div>
+  </div>
+</footer>

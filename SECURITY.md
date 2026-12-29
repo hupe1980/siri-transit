@@ -1,7 +1,7 @@
 # Security policy
 
-siri-transit reads messages from other organisations and keeps subscriptions. A panic, an unbounded
-allocation or a silently wrong value on any input is a bug; please report one privately.
+siri-transit reads messages from other organisations. A panic, memory beyond the limits or a silently wrong
+value on any input is a bug; please report one privately.
 
 ## Reporting
 

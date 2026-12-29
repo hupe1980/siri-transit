@@ -1,6 +1,9 @@
 /target/
 
-# Internal design notes and feature specifications: local only, like every sibling.
+# Schemas and feeds that tools/reference.sh fetches for tests. Never commit them.
+/reference/
+
+# Local notes.
 /concepts/
 /specs/
 /.specify/
@@ -25,4 +28,5 @@ __pycache__/
 .ruff_cache/
 .venv/
 /python/dist/
-/python/target/
+*.so
+*.pyd

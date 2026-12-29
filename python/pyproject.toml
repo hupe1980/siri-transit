@@ -1,30 +1,38 @@
 [build-system]
-requires = ["hatchling>=1.27,<2"]
-build-backend = "hatchling.build"
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
 
 [project]
 name = "siri-transit"
-version = "0.0.1"
-description = "SIRI (EN 15531) for Python: live public transport data: arrivals, journeys, vehicle positions and disruptions"
-readme = "README.md"
+# From python/Cargo.toml. A static readme would be the one of the crate when a wheel is built from the sdist.
+dynamic = ["version", "readme"]
+description = "Read and check SIRI (EN 15531) live public transport data: journeys, vehicle positions and disruptions, streamed from feeds of any size"
 requires-python = ">=3.11"
 license = "MIT OR Apache-2.0"
-license-files = ["LICENSE-*"]
-keywords = ["siri", "public-transport", "realtime", "transit", "xml"]
+license-files = ["licenses/*"]
+keywords = ["siri", "en-15531", "public-transport", "realtime", "transit", "xml"]
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Rust",
     "Topic :: Text Processing :: Markup :: XML",
     "Typing :: Typed",
 ]
-dependencies = []
+
+[project.scripts]
+siri-transit = "siri_transit.__main__:main"
 
 [project.urls]
+Documentation = "https://hupe1980.github.io/siri-transit/"
 Repository = "https://github.com/hupe1980/siri-transit"
 Changelog = "https://github.com/hupe1980/siri-transit/blob/main/CHANGELOG.md"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/siri_transit"]
+[tool.maturin]
+module-name = "siri_transit._native"
+locked = true
+strip = true
+# A locally built extension or bytecode must never reach a wheel or the sdist.
+exclude = ["**/__pycache__/**", "**/*.pyc", "**/*.so", "**/*.pyd"]

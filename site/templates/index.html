@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block vars %}
+  {%- set_global page_url = config.base_url ~ "/" -%}
+  {%- set_global page_desc = section.description -%}
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>SIRI live transit data, in Rust and Python</h1>
+      <p class="lead">
+        <strong>siri-transit</strong> reads the European standard for live public transport: when the bus really
+        comes, where it is, and what is disrupted. One record at a time, from feeds of any size.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ get_url(path='@/docs/getting-started.md') | safe }}">Get started</a>
+        <a class="btn btn-ghost" href="{{ get_url(path='@/docs/what-is-siri.md') | safe }}">What is SIRI?</a>
+      </div>
+      <div class="installs">
+        <pre><code>pip install siri-transit</code></pre>
+        <pre><code>cargo add siri-transit</code></pre>
+      </div>
+    </div>
+
+    <figure class="board">
+      <table>
+        <caption>Central Station</caption>
+        <thead><tr><th scope="col">Time</th><th scope="col">Line</th><th scope="col">To</th><th scope="col">Now</th></tr></thead>
+        <tbody>
+          {%- for row in section.extra.board %}
+          <tr class="is-{{ row.state }}">
+            <td>{{ row.aimed }}</td><td><b>{{ row.line }}</b></td><td>{{ row.to }}</td>
+            <td>{% if row.state == "cancelled" %}cancelled{% elif row.state == "aimed" %}as planned{% else %}{{ row.time }} {{ row.state }}{% endif %}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+      <figcaption>Made from <a href="{{ get_url(path='example.xml') | safe }}">example.xml</a> with the code below.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stats" aria-label="Measurements">
+  <div class="wrap">
+    <dl>
+      <div class="stat"><dt>read in Rust, on one core</dt><dd>400 MB/s</dd></div>
+      <div class="stat"><dt>memory to check a 22 MB feed</dt><dd>3.3 MB</dd></div>
+      <div class="stat"><dt>as fast as lxml, from Python</dt><dd>2×</dd></div>
+      <div class="stat"><dt>official examples written back complete</dt><dd>80 of 80</dd></div>
+    </dl>
+    <p><a href="{{ get_url(path='@/docs/status.md') | safe }}#measurements">How this was measured</a></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>From a feed to a board</h2>
+      <p>Journeys, calls, vehicles and disruptions are plain objects. Fields have the names of the standard, times keep
+        the offset that was sent.</p>
+      <p>You do not choose a version or load a schema. The best known time of a departure, its delay and
+        whether it is cancelled are one step away.</p>
+      <p><a href="{{ get_url(path='@/docs/recipes.md') | safe }}">More recipes</a></p>
+    </div>
+    <div>
+{{ section.content | safe }}
+    </div>
+  </div>
+</section>
+
+<section class="band band-elev">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>One bad value does not cost you the feed</h2>
+      <p>Real feeds break the standard. The reader goes on and names the record, the place and the text that was sent.
+        Here one time has no offset:</p>
+    </div>
+    <pre class="finding"><code>{{ section.extra.finding }}</code></pre>
+    <p>Check a file from the command line with <code>siri-transit FILE</code>, or
+      <a href="{{ get_url(path='@/docs/findings.md') | safe }}">read what is checked</a>.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band-head"><h2>What you can rely on</h2></div>
+    <div class="cards">
+      <article class="card"><h3>Memory stays flat</h3>
+        <p>Records are read one at a time. A feed ten times as long needs no more memory.</p></article>
+      <article class="card"><h3>Nothing is lost</h3>
+        <p>What has no typed field stays with its record as it was sent. In Rust it is written back to its place.</p></article>
+      <article class="card"><h3>Nothing is invented</h3>
+        <p>A value that cannot be read is empty and reported. A missing one stays missing, and no time zone is guessed.</p></article>
+      <article class="card"><h3>Strangers are welcome</h3>
+        <p>Size, depth and count are limited before memory is used, the reader is fuzzed, and there is no
+          <code>unsafe</code>. <a href="{{ get_url(path='@/docs/limits.md') | safe }}">See the limits</a></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band band-elev">
+  <div class="wrap">
+    <div class="band-head"><h2>What it covers</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">SIRI 2.0 to 2.3</th><th scope="col">Rust</th><th scope="col">Python</th></tr></thead>
+      <tbody>
+        <tr><td>Estimated timetable (ET): journeys with times at every stop</td><td>read, check, write</td><td>read, check</td></tr>
+        <tr><td>Vehicle monitoring (VM): where vehicles are</td><td>read, check, write</td><td>read, check</td></tr>
+        <tr><td>Situation exchange (SX, VDV 736): disruptions and texts</td><td>read, check, write</td><td>read, check</td></tr>
+        <tr><td>Other services, such as stop monitoring</td><td>read and write as elements</td><td>read as elements</td></tr>
+        <tr><td>Subscriptions, SOAP, SIRI Lite JSON, VDV 453/454</td><td>no</td><td>no</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="band-head"><h2>Questions</h2></div>
+    <div class="faq">
+      {%- for item in section.extra.faq %}
+      <div><h3>{{ item.q }}</h3>{{ item.a | markdown | safe }}</div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
