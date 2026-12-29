@@ -1,0 +1,17 @@
+{%- set docs = get_section(path="docs/_index.md") -%}
+{%- set here = docs.permalink -%}
+# siri-transit
+
+> {{ config.description | safe }}
+{% for p in docs.pages %}
+{%- set raw = load_data(path="content/" ~ p.relative_path, format="plain") -%}
+{%- set parts = raw | split(pat="\n+++\n") %}
+
+# {{ p.title | safe }}
+
+Source: {{ p.permalink | safe }}
+
+{{ p.description | safe }}
+
+{{ parts | last | replace(from="@/docs/", to=here) | replace(from=".md)", to="/)") | trim | safe }}
+{% endfor %}

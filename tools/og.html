@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- The preview picture of the site. To make it again, from the root of the repository:
+     chrome --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=site/static/og.png tools/og.html -->
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; background: #0b2559; color: #fff; font-family: system-ui, sans-serif; padding: 56px 72px; }
+  h1 { font-size: 74px; letter-spacing: -0.03em; line-height: 1.05; }
+  p { font-size: 32px; color: #b4c5ea; margin: 16px 0 38px; }
+  table { width: 100%; border-collapse: collapse; font-size: 36px; font-variant-numeric: tabular-nums; }
+  td { border-top: 2px solid #26437f; padding: 15px 0; }
+  td:last-child { text-align: right; color: #ffd54a; font-weight: 600; }
+  td.on:last-child { color: #b4c5ea; font-weight: 400; }
+  b { display: inline-block; min-width: 90px; text-align: center; background: #fff; color: #0b2559; border-radius: 8px; }
+  s { color: #b4c5ea; }
+</style>
+<h1>siri-transit</h1>
+<p>SIRI live transit data, in Rust and Python</p>
+<table>
+  <tr><td>08:00<td><b>5</b><td>University<td class="on">08:01 actual
+  <tr><td>08:02<td><b>18</b><td>Harbour<td>08:07 expected
+  <tr><td><s>08:05</s><td><b>12</b><td><s>Airport</s><td>cancelled
+  <tr><td>08:10<td><b>RE1</b><td>Lakeside<td class="on">as planned
+</table>

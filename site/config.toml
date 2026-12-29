@@ -1,0 +1,65 @@
+# Zola configuration for the siri-transit documentation site.
+#
+# The site is deployed to GitHub Pages under a repository sub-path, so every
+# internal link goes through `get_url()` instead of being written literally.
+base_url = "https://hupe1980.github.io/siri-transit"
+
+title = "siri-transit"
+description = "SIRI (EN 15531) reader and checker for Rust and Python, writer for Rust: live journeys, vehicle positions and disruptions from feeds of any size."
+default_language = "en"
+author = "hupe1980"
+
+compile_sass = true
+minify_html = true
+
+# Not feeds: `feed_filenames` is the hook Zola offers for emitting a generated
+# file that is not a page. Ours are the search index and, for language models, an
+# outline and the full text of the documentation; see the templates of those names.
+generate_feeds = true
+feed_filenames = ["search-index.json", "llms.txt", "llms-full.txt"]
+build_search_index = false
+
+[markdown]
+smart_punctuation = false
+render_emoji = false
+external_links_target_blank = false
+bottom_footnotes = true
+
+[markdown.highlighting]
+style = "class"
+light_theme = "github-light"
+dark_theme = "github-dark"
+add_color_scheme = true
+error_on_missing_language = true
+
+[link_checker]
+# The crate's own pages and the repository's issue pages exist only once it is
+# published; a site build must not depend on them.
+skip_prefixes = [
+  "https://docs.rs/",
+  "https://crates.io/",
+  "https://pypi.org/",
+  "https://github.com/hupe1980/siri-transit",
+]
+
+[extra]
+repo = "https://github.com/hupe1980/siri-transit"
+crate = "https://crates.io/crates/siri-transit"
+pypi = "https://pypi.org/project/siri-transit/"
+docsrs = "https://docs.rs/siri-transit"
+tagline = "read SIRI live transit data in Rust and Python"
+keywords = "SIRI, EN 15531, SIRI parser, SIRI Python, SIRI Rust, public transport, real-time, estimated timetable, vehicle monitoring, situation exchange, VDV 736, EPIP-RT, National Access Point"
+
+# The documentation sidebar, in reading order. It also drives the
+# overview, the footer and the previous and next links.
+[[extra.nav]]
+title = "Start here"
+items = ["docs/getting-started.md", "docs/what-is-siri.md", "docs/siri-and-vdv.md"]
+
+[[extra.nav]]
+title = "Using it"
+items = ["docs/recipes.md", "docs/reading.md", "docs/findings.md", "docs/writing.md", "docs/python.md"]
+
+[[extra.nav]]
+title = "What to expect"
+items = ["docs/limits.md", "docs/model.md", "docs/status.md"]

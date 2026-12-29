@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block vars %}
+  {%- set_global page_title = section.title -%}
+  {%- set_global page_desc = section.description -%}
+  {%- set_global page_url = section.permalink -%}
+  {%- set_global current_path = section.path -%}
+{% endblock %}
+
+{% block content %}
+<div class="wrap docs">
+  {% include "partials/sidebar.html" %}
+
+  <article class="doc">
+    <h1>{{ section.title }}</h1>
+    {%- if section.description %}
+    <p class="lead">{{ section.description }}</p>
+    {%- endif %}
+
+    {{ section.content | safe }}
+
+    {%- for group in config.extra.nav %}
+    <h2>{{ group.title }}</h2>
+    <ul class="index">
+      {%- for item in group.items %}
+      {%- set p = get_page(path=item) %}
+      <li><a href="{{ p.permalink | safe }}">{{ p.title }}</a><span>{{ p.description }}</span></li>
+      {%- endfor %}
+    </ul>
+    {%- endfor %}
+
+    {% include "partials/pager.html" %}
+  </article>
+</div>
+{% endblock %}

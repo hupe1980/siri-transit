@@ -1,0 +1,24 @@
+{%- set docs = get_section(path="docs/_index.md") -%}
+# siri-transit
+
+> {{ config.description | safe }}
+
+An unofficial library for Rust (`cargo add siri-transit`) and Python (`pip install siri-transit`), licensed MIT OR Apache-2.0.
+
+- SIRI is the European standard EN 15531 for live public transport data in XML. Typed here: estimated timetables (ET), vehicle monitoring (VM), situation exchange (SX), versions 2.0 to 2.3.
+- Read, Rust: `siri_transit::read(input)?.journeys()`, `.vehicles()`, `.situations()`, or iterate over all records.
+- Read, Python: `siri_transit.read(path_or_bytes_or_file).journeys()`.
+- Check: `siri_transit::check(input)`, `siri_transit.check(source)`, command `siri-transit FILE`.
+- Write, Rust only: `siri_transit::Writer`.
+- Not supported: VDV 453/454, SIRI Lite JSON, SOAP, network transport, subscriptions.
+
+## Documentation
+{% for p in docs.pages %}
+- [{{ p.title | safe }}]({{ p.permalink | safe }}): {{ p.description | safe }}
+{%- endfor %}
+
+## Reference
+
+- [All of this documentation in one file]({{ get_url(path="llms-full.txt") | safe }})
+- [API reference]({{ config.extra.docsrs | safe }})
+- [Source]({{ config.extra.repo | safe }})

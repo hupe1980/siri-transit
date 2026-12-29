@@ -1,0 +1,24 @@
+[package]
+name = "siri-transit-python"
+version.workspace = true
+edition = "2024"
+rust-version = "1.86"
+description = "The Python package siri-transit: classes around the types of the crate"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/hupe1980/siri-transit"
+readme = "README.md"
+publish = false
+
+[lib]
+name = "siri_transit_python"
+crate-type = ["cdylib"]
+doc = false
+test = false
+
+[dependencies]
+# abi3: one wheel per platform for every CPython from 3.11.
+pyo3 = { version = "0.30", features = ["abi3-py311", "multiple-pymethods"] }
+siri-transit = { path = ".." }
+
+[lints.rust]
+unsafe_code = "forbid"
