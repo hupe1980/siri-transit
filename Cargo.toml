@@ -1,0 +1,19 @@
+[package]
+name = "siri-transit"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.85"
+description = "SIRI (EN 15531) for Rust: live public transport data: arrivals, journeys, vehicle positions and disruptions"
+documentation = "https://docs.rs/siri-transit"
+repository = "https://github.com/hupe1980/siri-transit"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+keywords = ["siri", "public-transport", "realtime", "transit", "xml"]
+categories = ["encoding", "parser-implementations"]
+include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
